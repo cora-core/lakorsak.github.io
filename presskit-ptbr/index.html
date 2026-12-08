@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>press kit — numa gama</title>
+
+  <meta name="description" content="Press kit de Numa Gama / Cora Am: biografia, rider técnico, material de divulgação, sets ao vivo e contato.">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta name="author" content="numa gama">
+  <link rel="canonical" href="https://numagama.com/presskit-ptbr/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="numa gama">
+  <meta property="og:url" content="https://numagama.com/presskit-ptbr/">
+  <meta property="og:title" content="press kit — numa gama">
+  <meta property="og:description" content="Biografia, rider técnico, material de divulgação, sets ao vivo e contato.">
+  <meta property="og:image" content="https://numagama.com/presskit-ptbr/img/hero.jpg">
+  <meta property="og:image:width" content="1962">
+  <meta property="og:image:height" content="1402">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/fk-raster-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/vinila-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="frame" aria-hidden="true"></div>
+
+  <a class="skip" href="#bio">ir para o conteúdo</a>
+
+  <div class="page">
+
+    <!-- ── filtros da marca ──────────────────────────────────── -->
+    <svg class="filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- camada de baixo: fill branco + contorno branco de 7px (fora),
+             e é esse contorno externo que carrega o grão -->
+        <filter id="wm-halo" x="-4%" y="-110%" width="108%" height="320%"
+                color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1"
+                        seed="19" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+          <feComponentTransfer in="mono" result="grain">
+            <feFuncR type="linear" slope="0.18" intercept="0.82" />
+            <feFuncG type="linear" slope="0.18" intercept="0.82" />
+            <feFuncB type="linear" slope="0.18" intercept="0.82" />
+          </feComponentTransfer>
+
+          <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="dilated" />
+          <feComposite in="dilated" in2="SourceAlpha" operator="out" result="ring" />
+          <feFlood flood-color="#ffffff" result="white" />
+          <feComposite in="white" in2="ring" operator="in" result="ringWhite" />
+          <feBlend in="grain" in2="ringWhite" mode="multiply" result="blend" />
+          <feComposite in="blend" in2="ring" operator="in" result="ringGrain" />
+
+          <feMerge>
+            <feMergeNode in="ringGrain" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <!-- camada de cima: fill branco + contorno #494367 de 1px (fora) -->
+        <filter id="wm-edge" x="-4%" y="-110%" width="108%" height="320%"
+                color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d" />
+          <feFlood flood-color="#494367" result="c" />
+          <feComposite in="c" in2="d" operator="in" result="ring" />
+          <feMerge>
+            <feMergeNode in="ring" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <!-- variante compacta para telas pequenas -->
+        <filter id="wm-halo-sm" x="-5%" y="-110%" width="110%" height="320%"
+                color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1"
+                        seed="19" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+          <feComponentTransfer in="mono" result="grain">
+            <feFuncR type="linear" slope="0.18" intercept="0.82" />
+            <feFuncG type="linear" slope="0.18" intercept="0.82" />
+            <feFuncB type="linear" slope="0.18" intercept="0.82" />
+          </feComponentTransfer>
+
+          <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="dilated" />
+          <feComposite in="dilated" in2="SourceAlpha" operator="out" result="ring" />
+          <feFlood flood-color="#ffffff" result="white" />
+          <feComposite in="white" in2="ring" operator="in" result="ringWhite" />
+          <feBlend in="grain" in2="ringWhite" mode="multiply" result="blend" />
+          <feComposite in="blend" in2="ring" operator="in" result="ringGrain" />
+
+          <feMerge>
+            <feMergeNode in="ringGrain" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- ── marca ─────────────────────────────────────────────── -->
+    <header class="masthead">
+      <h1 class="wordmark" aria-label="numa gama">
+        <span class="wordmark__layer wordmark__halo" aria-hidden="true">
+          <span>numa</span><span>gama</span>
+        </span>
+        <span class="wordmark__layer wordmark__edge" aria-hidden="true">
+          <span>numa</span><span>gama</span>
+        </span>
+      </h1>
+    </header>
+
+    <!-- ── retrato principal ─────────────────────────────────── -->
+    <figure class="hero">
+      <img src="img/hero.jpg" width="1962" height="1402"
+           alt="Cora Am, do projeto numa gama, olhando por cima de uma cuia de chimarrão."
+           fetchpriority="high" decoding="async">
+    </figure>
+
+    <main>
+
+      <!-- ── bio ─────────────────────────────────────────────── -->
+      <section class="bio" id="bio">
+        <p>
+          Numa Gama é como a multiartista e polímata sonora Cora Am assina seus trabalhos musicais.
+          Ativa há mais de uma década, ela construiu uma vasta trajetória de lives e DJ sets em quatro
+          continentes e lançou um catálogo mutante de vinis, EPs, mixtapes e uma fita cassete que vão da
+          pista à experimentação interespécies. Dizem por aí que seu som é detalhado, paciente, com camadas
+          pontuais de sua voz. Suas principais influências são Breakbeat, Detroit, Dub, IDM, Ambient japonês, e
+          a percussividade da música brasileira. O Bandcamp Daily descreve como “faixas de clube flexíveis
+          que escorrem com uma cativante malícia” (2016) que “cultivam um mundo úmido e convidativo”
+          (2024). No entanto, pode ser que não tenha soado assim para alguém que já a viu ao vivo ou
+          mergulhou mais fundo em sua obra. Os (live)sets de numa gama são experiências enraizadas na ética
+          coletiva e transitória da música eletrônica – elas subvertem o que é esperado.
+        </p>
+
+        <p class="contact">
+          <span class="contact__label">contato:</span>
+          <a href="mailto:cora-am@proton.me">cora-am@proton.me</a>
+          <a href="tel:+5521996682252">+55 21 99668 2252</a>
+        </p>
+      </section>
+
+      <!-- ── escuta ──────────────────────────────────────────── -->
+      <section class="listens" aria-label="sets e vídeos">
+
+        <div class="embed embed--soundcloud reveal">
+          <iframe title="numa gama (live) @ parquette — SoundCloud"
+                  width="100%" height="166" scrolling="no" frameborder="no"
+                  allow="autoplay; encrypted-media"
+                  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2440621506%3Fsecret_token%3Ds-I4ocMhMr1Dy&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+          <p class="embed__credit">
+            <a href="https://soundcloud.com/numa-gama/numa-gama-live-parquette/s-I4ocMhMr1Dy" target="_blank" rel="noopener noreferrer">soundcloud</a>
+          </p>
+        </div>
+
+        <div class="embed embed--instagram reveal">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/p/DfSI-ZKFhu-/?utm_source=ig_embed&amp;utm_campaign=loading"
+            data-instgrm-version="14">
+            <a href="https://www.instagram.com/p/DfSI-ZKFhu-/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">
+              ver este post no Instagram
+            </a>
+          </blockquote>
+          <p class="embed__credit embed__credit--fallback">
+            <a href="https://www.instagram.com/p/DfSI-ZKFhu-/" target="_blank" rel="noopener noreferrer">@numagama no Instagram</a>
+          </p>
+        </div>
+
+        <div class="embed embed--youtube reveal">
+          <div class="video-frame">
+            <iframe title="numa gama (Live @ Mitsuki Tokyo 2024) [full set]"
+                    src="https://www.youtube.com/embed/lfGvlwxIiIQ?si=jHeFaJOl8sO_iRG5"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+          </div>
+          <p class="embed__credit">
+            <a href="https://www.youtube.com/watch?v=lfGvlwxIiIQ" target="_blank" rel="noopener noreferrer">numa gama (Live @ Mitsuki Tokyo 2024) [full set]</a>
+          </p>
+        </div>
+
+      </section>
+
+      <!-- ── rider ───────────────────────────────────────────── -->
+      <section class="rider" aria-labelledby="rider-title">
+        <h2 class="rider__title" id="rider-title">rider live</h2>
+        <ul class="rider__list">
+          <li>mixer pioneer V10 OU DJM900NXS OU  interface de áudio com 4 canais de saída</li>
+       
+          <li>microfone + cabo XLR</li>
+          <li>stand de computador para a drum machine</li>
+        </ul>
+      </section>
+
+      <!-- ── foto ao vivo ────────────────────────────────────── -->
+      <figure class="live reveal">
+        <img src="img/live.jpg" width="1600" height="2134"
+             loading="lazy" decoding="async"
+             alt="Cora Am encostada em uma sound system de rua, usando boné roxo e shorts jeans.">
+      </figure>
+
+      <!-- ── download ────────────────────────────────────────── -->
+      <div class="press">
+        <a class="press__button" href="material/numa-gama-presskit.zip" download>
+          material de divulgação
+          <span class="press__meta">zip · fotos em alta</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- ── rodapé ────────────────────────────────────────────── -->
+    <footer class="colophon">
+      <nav class="colophon__links" aria-label="links">
+        <a href="https://www.instagram.com/numagama/" target="_blank" rel="noopener noreferrer">instagram</a>
+        <a href="https://soundcloud.com/numa-gama" target="_blank" rel="noopener noreferrer">soundcloud</a>
+        <a href="https://linktr.ee/numagama" target="_blank" rel="noopener noreferrer">linktree</a>
+        <a href="../">voltar ao site</a>
+      </nav>
+      <p class="colophon__note">
+        <span>© <span data-year>2026</span> numa gama</span>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:cora-am@proton.me">cora-am@proton.me</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
