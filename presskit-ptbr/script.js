@@ -1,32 +1,146 @@
 /* ============================================================
-   numa gama — press kit
+   numa gama — press kit / deck
    ============================================================ */
 
 document.documentElement.classList.add("js");
 
-/* ── revelar ao rolar ──────────────────────────────────────── */
-(function reveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!items.length) return;
+/* ── deck: qual slide está em cena ─────────────────────────── */
+(function deck() {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dots = Array.from(document.querySelectorAll(".pager__dot"));
+  if (!slides.length) return;
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-in"));
-    return;
+  let current = null;
+  let targetIndex = 0;
+  let isTransitioning = false;
+  let wheelDelta = 0;
+  let wheelTimer = null;
+  let transitionTimer = null;
+
+  function setActive(slide) {
+    if (!slide || slide === current) return;
+    current = slide;
+    const desktop = matchMedia("(min-width: 761px)").matches;
+    slides.forEach((s) => {
+      s.classList.toggle("is-active", s === slide);
+      s.inert = desktop && s !== slide;
+    });
+
+    const i = slides.indexOf(slide);
+    dots.forEach((d, n) => d.classList.toggle("is-current", n === i));
   }
 
+  // o primeiro slide já entra em cena, antes de qualquer scroll
+  const fromHash = slides.find((s) => "#" + s.id === location.hash);
+  targetIndex = Math.max(0, slides.indexOf(fromHash || slides[0]));
+  setActive(slides[targetIndex]);
+
+  const desktopQuery = matchMedia("(min-width: 761px)");
+  desktopQuery.addEventListener("change", () => {
+    slides.forEach((slide) => { slide.inert = desktopQuery.matches && slide !== current; });
+  });
+
+  function navigate(direction) {
+    const nextIndex = Math.max(0, Math.min(slides.length - 1, targetIndex + direction));
+    if (nextIndex === targetIndex || isTransitioning) return;
+
+    targetIndex = nextIndex;
+    const target = slides[targetIndex];
+    setActive(target);
+    history.replaceState(null, "", "#" + target.id);
+    target.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
+
+    isTransitioning = true;
+    clearTimeout(transitionTimer);
+    transitionTimer = setTimeout(() => { isTransitioning = false; }, 800);
+  }
+
+  function isInteractiveTarget(target) {
+    return target instanceof Element && target.closest(
+      "input, textarea, select, [contenteditable='true'], iframe, audio, video"
+    );
+  }
+
+  document.addEventListener("wheel", (event) => {
+    if (!matchMedia("(min-width: 761px)").matches || isInteractiveTarget(event.target) || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    if (isTransitioning) return;
+
+    wheelDelta += event.deltaY;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => {
+      if (Math.abs(wheelDelta) >= 12) navigate(wheelDelta > 0 ? 1 : -1);
+      wheelDelta = 0;
+    }, 90);
+  }, { passive: false });
+
+  document.addEventListener("keydown", (event) => {
+    if (!matchMedia("(min-width: 761px)").matches || isInteractiveTarget(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const direction = ["ArrowDown", "PageDown", " "].includes(event.key) ? 1
+      : ["ArrowUp", "PageUp"].includes(event.key) ? -1
+      : 0;
+    if (!direction) return;
+    event.preventDefault();
+    navigate(direction);
+  });
+
+  let touchStart = null;
+  document.addEventListener("touchstart", (event) => {
+    if (event.touches.length !== 1 || isInteractiveTarget(event.target)) {
+      touchStart = null;
+      return;
+    }
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (event) => {
+    if (!matchMedia("(min-width: 761px)").matches || !touchStart || event.touches.length !== 1) return;
+    const deltaY = touchStart.y - event.touches[0].clientY;
+    const deltaX = touchStart.x - event.touches[0].clientX;
+    if (Math.abs(deltaY) > 8 && Math.abs(deltaY) > Math.abs(deltaX)) event.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener("touchend", (event) => {
+    if (!matchMedia("(min-width: 761px)").matches) {
+      touchStart = null;
+      return;
+    }
+    if (!touchStart || !event.changedTouches.length) return;
+    const deltaY = touchStart.y - event.changedTouches[0].clientY;
+    const deltaX = touchStart.x - event.changedTouches[0].clientX;
+    if (Math.abs(deltaY) > 40 && Math.abs(deltaY) > Math.abs(deltaX)) {
+      navigate(deltaY > 0 ? 1 : -1);
+    }
+    touchStart = null;
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+
+  window.addEventListener("hashchange", () => {
+    const index = slides.findIndex((s) => "#" + s.id === location.hash);
+    if (index >= 0) {
+      targetIndex = index;
+      setActive(slides[index]);
+    }
+  });
+
+  if (!("IntersectionObserver" in window)) return;
+
+  // a faixa central da viewport define quem está "em cena"
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        io.unobserve(entry.target);
+        setActive(entry.target);
       });
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
+    { rootMargin: "-38% 0px -38% 0px", threshold: 0 }
   );
 
-  items.forEach((el) => io.observe(el));
+  slides.forEach((s) => io.observe(s));
 })();
 
 /* ── ano do rodapé ─────────────────────────────────────────── */
@@ -37,7 +151,8 @@ document.documentElement.classList.add("js");
 
 /* ── fallback do embed do instagram ──────────────────────────
    se o script do IG não carregar (bloqueador, offline),
-   mostra um link direto em vez de um retângulo vazio        */
+   mostra um link direto em vez de um retângulo vazio.
+   também dá um título ao iframe que o IG injeta.             */
 (function instagram() {
   const card = document.querySelector(".embed--instagram");
   if (!card) return;
@@ -46,19 +161,23 @@ document.documentElement.classList.add("js");
   const fallback = card.querySelector(".embed__credit--fallback");
   if (!blockquote || !fallback) return;
 
-  setTimeout(() => {
-    const replaced =
-      !blockquote.isConnected ||
-      blockquote.querySelector("iframe") !== null ||
-      blockquote.classList.contains("instagram-media-rendered");
+  const label = "publicação de @numagama no Instagram";
 
-    if (!replaced) {
-      blockquote.remove();
-      fallback.style.display = "block";
-      fallback.style.fontSize = "0.85em";
-      card.style.padding = "28px 0";
-      card.style.borderTop = "1px solid rgba(20,20,20,.14)";
-      card.style.borderBottom = "1px solid rgba(20,20,20,.14)";
-    }
-  }, 4000);
+  const nameFrame = () => {
+    const frame = card.querySelector("iframe");
+    if (frame && !frame.title) frame.title = label;
+    return frame || null;
+  };
+
+  nameFrame();
+  const nameTimer = setInterval(nameFrame, 1000);
+  setTimeout(() => clearInterval(nameTimer), 12000);
+
+  setTimeout(() => {
+    if (nameFrame()) return;
+
+    blockquote.remove();
+    fallback.style.display = "block";
+    fallback.style.fontSize = "0.85em";
+  }, 6000);
 })();
