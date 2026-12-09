@@ -23,7 +23,7 @@
 :root {
   --shell: min(1060px, 92vw);
 
-  --bg: #ffffff;
+  --bg: #F3F3F1;
   --ink: #141414;
   --ink-soft: #3a3a3a;
   --muted: #6f6f6f;
@@ -489,11 +489,20 @@ p { margin: 0; }
     margin-bottom: calc(var(--wm) * 0.45);
   }
 
-  .slide--intro .hero {
+  .slide--intro .intro-media {
     grid-column: 1;
     grid-row: 2;
     width: 100%;
     height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide--intro .hero {
+    width: 100%;
+    height: auto;
+    flex: 1;
     min-height: 0;
   }
 
@@ -604,7 +613,7 @@ p { margin: 0; }
     --fs-body: clamp(14px, 2.6svh, 17px);
     --wm: min(calc(var(--shell) * 0.096), 8svh);
     --band: clamp(40px, 8.5svh, 56px);
-    --gap: clamp(12px, 2svh, 18px);
+    
   }
 
   .slide { padding-block: clamp(10px, 2.5svh, 18px); }
@@ -731,7 +740,7 @@ p { margin: 0; }
 
   .slide--intro .embed--soundcloud {
     grid-area: 2 / 1;
-    margin-top: clamp(40px, 6.5svh, 55px);
+    margin-top: clamp(10px, 1.6svh, 14px);
   }
 
   .slide--intro .embed--soundcloud iframe { height: 114px; }
@@ -908,3 +917,25 @@ p { margin: 0; }
   }
   body { font-size: 11pt; }
 }
+
+/* ── contato abaixo da foto de abertura ─────────────────────── */
+.intro-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em 0.7em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: clamp(11px, 0.72em, 13px);
+  font-weight: 265;
+  line-height: 1.35;
+  letter-spacing: 0.012em;
+}
+
+.intro-contact a {
+  text-decoration-color: rgba(111, 111, 111, 0.28);
+  white-space: nowrap;
+}
+
+.slide--intro .intro-media {
+    width: 100%;
+  }

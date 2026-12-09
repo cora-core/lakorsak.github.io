@@ -12,10 +12,8 @@ document.documentElement.classList.add("js");
 
   let current = null;
   let targetIndex = 0;
-  let isTransitioning = false;
   let wheelDelta = 0;
   let wheelTimer = null;
-  let transitionTimer = null;
 
   function setActive(slide) {
     if (!slide || slide === current) return;
@@ -42,7 +40,7 @@ document.documentElement.classList.add("js");
 
   function navigate(direction) {
     const nextIndex = Math.max(0, Math.min(slides.length - 1, targetIndex + direction));
-    if (nextIndex === targetIndex || isTransitioning) return;
+    if (nextIndex === targetIndex) return;
 
     targetIndex = nextIndex;
     const target = slides[targetIndex];
@@ -52,10 +50,6 @@ document.documentElement.classList.add("js");
       behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start"
     });
-
-    isTransitioning = true;
-    clearTimeout(transitionTimer);
-    transitionTimer = setTimeout(() => { isTransitioning = false; }, 800);
   }
 
   function isInteractiveTarget(target) {
@@ -67,7 +61,6 @@ document.documentElement.classList.add("js");
   document.addEventListener("wheel", (event) => {
     if (!matchMedia("(min-width: 761px)").matches || isInteractiveTarget(event.target) || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
-    if (isTransitioning) return;
 
     wheelDelta += event.deltaY;
     clearTimeout(wheelTimer);
