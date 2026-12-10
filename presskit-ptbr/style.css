@@ -468,6 +468,8 @@ p { margin: 0; }
     padding-block: clamp(18px, 4vh, 42px);
   }
 
+  .embed__credit { display: none; }
+
   .slide--intro {
     padding-top: clamp(16px, 2.4vh, 28px);
   }
@@ -575,12 +577,17 @@ p { margin: 0; }
     gap: clamp(16px, 2.6vh, 26px);
   }
 
+  .slide--rider .rider__title {
+    font-weight: 300;
+  }
+
   .slide--rider .press {
     justify-content: stretch;
   }
 
   .slide--rider .press__button {
     width: 100%;
+    font-weight: 250;
   }
 
   .slide--rider .contact { margin-top: 0; }
@@ -718,7 +725,7 @@ p { margin: 0; }
     position: relative;
     display: grid;
     width: 100%;
-    margin: clamp(44px, 7.2svh, 61px) 0 0;
+    margin: clamp(30px, 5svh, 42.7px) 0 0;
   }
 
   .intro-mark {
@@ -767,7 +774,7 @@ p { margin: 0; }
   .slide--sound .map-detail {
     display: block;
     width: 100vw;
-    margin: clamp(40px, 7.3svh, 62px) 0 0 calc(50% - 50vw);
+    margin: clamp(36px, 6.57svh, 55.8px) 0 0 calc(50% - 50vw);
   }
 
   /* ── 3 · ao vivo ─────────────────────────────────────────── */
@@ -790,11 +797,11 @@ p { margin: 0; }
   .slide--live .embed__credit { display: none; }
 
   .slide--live .lead {
-    margin-top: clamp(46px, 7.6svh, 65px);
+    margin-top: clamp(36.8px, 6.08svh, 52px);
   }
 
   .slide--live .embed--youtube {
-    margin: clamp(66px, 12.3svh, 105px) 0 0;
+    margin: clamp(52.8px, 9.84svh, 84px) 0 0;
   }
 
   .slide--live .embed__credit--youtube { display: none; }
@@ -814,29 +821,31 @@ p { margin: 0; }
 
   .rider-side { display: contents; }
 
-  .rider {
+  .slide--rider .contact {
     order: 1;
-    padding-left: 7px;
-    font-size: clamp(7.5px, 2.06vw, 8.1px);
-    line-height: 1.62;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4em;
+    margin-top: 0;
   }
 
-  .rider__title {
-    margin-bottom: 0.2em;
-    font-size: 1em;
+  .slide--rider .contact a {
+    font-size: clamp(13px, 4vw, 16px);
+    line-height: 1.2;
+    text-decoration-color: transparent;
   }
 
-  .rider__list {
-    padding-left: 1.9em;
-    max-width: none;
+  .slide--rider .contact a:hover,
+  .slide--rider .contact a:focus-visible {
+    text-decoration-color: currentColor;
   }
-
-  .rider__list li + li { margin-top: 0.05em; }
 
   .slide--rider .live {
     order: 2;
     display: block;
-    margin: clamp(46px, 8.7svh, 74px) 0 0;
+    margin: clamp(26px, 5svh, 42px) 0 0;
   }
 
   .slide--rider .live img {
@@ -847,32 +856,62 @@ p { margin: 0; }
     object-fit: contain;
   }
 
-  .press {
+  .slide--rider .rider-side > .lead {
     order: 3;
-    margin-top: clamp(72px, 14svh, 119px);
+    margin-top: clamp(24px, 4.5svh, 38px);
+  }
+
+  .rider__title {
+    margin: 0 0 0.35em;
+    font-size: 1em;
+    font-weight: 400;
+  }
+
+  .rider__list {
+    margin: 0;
+    max-width: none;
+    padding-left: 1.1em;
+    color: var(--ink-soft);
+  }
+
+  .rider__list li { padding-left: 0.2em; }
+  .rider__list li + li { margin-top: 0.2em; }
+  .rider__list li::marker { color: var(--muted); }
+
+  .press {
+    order: 4;
+    margin-top: clamp(28px, 5.5svh, 46px);
   }
 
   .press__button {
-    width: 68%;
-    min-height: 45px;
-    padding: 0 12px;
-    border: 2px solid var(--ink);
-    color: #fff;
-    font-size: 16px;
+    width: 100%;
+    min-height: 56px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 18px;
+    border: 1px solid rgba(20, 20, 20, 0.1);
+    border-radius: 3px;
+    background: #F0EAEA;
+    color: var(--ink);
+    font-size: 17px;
+    text-align: left;
+    transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .press__button::after {
+    content: "↗";
+    font-size: 1.2em;
+    line-height: 1;
+  }
+
+  .press__button:hover,
+  .press__button:focus-visible {
+    background: #e7e1e1;
+    border-color: rgba(20, 20, 20, 0.2);
+    color: var(--ink);
   }
 
   .press__meta { display: none; }
-
-  .contact {
-    order: 4;
-    margin-top: clamp(64px, 12.9svh, 110px);
-  }
-
-  .slide--rider .contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35em 0.8em;
-  }
 
   .contact a + a { margin-left: 0; }
 
