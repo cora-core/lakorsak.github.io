@@ -12,8 +12,19 @@ document.documentElement.classList.add("js");
 
   let current = null;
   let targetIndex = 0;
-  let wheelDelta = 0;
-  let wheelTimer = null;
+
+  /* um gesto de trackpad/roda = um slide.
+     a inércia do trackpad continua disparando eventos depois que os
+     dedos saem, então não dá para esperar o silêncio para navegar
+     (era isso que fazia o swipe parecer travado). em vez disso,
+     navega assim que o gesto confirma a intenção e engole o resto
+     dele — inércia incluída — para não pular dois slides. */
+  const WHEEL_STEP = 12;    // px acumulados que confirmam a intenção
+  const WHEEL_GAP = 120;    // ms de pausa que separam dois gestos
+  let wheelAccum = 0;
+  let wheelSign = 0;
+  let wheelLast = 0;
+  let wheelArmed = true;
 
   function setActive(slide) {
     if (!slide || slide === current) return;
@@ -59,15 +70,35 @@ document.documentElement.classList.add("js");
   }
 
   document.addEventListener("wheel", (event) => {
-    if (!matchMedia("(min-width: 761px)").matches || isInteractiveTarget(event.target) || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (!desktopQuery.matches || event.ctrlKey || isInteractiveTarget(event.target)) return;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
     event.preventDefault();
 
-    wheelDelta += event.deltaY;
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => {
-      if (Math.abs(wheelDelta) >= 12) navigate(wheelDelta > 0 ? 1 : -1);
-      wheelDelta = 0;
-    }, 90);
+    // o Firefox reporta a roda em linhas (deltaMode 1); normaliza para px
+    const delta = event.deltaMode === 1 ? event.deltaY * 16
+      : event.deltaMode === 2 ? event.deltaY * window.innerHeight
+      : event.deltaY;
+    const sign = delta > 0 ? 1 : -1;
+    const now = performance.now();
+
+    // pausa ou inversão de sentido começam um gesto novo
+    if (now - wheelLast > WHEEL_GAP || sign !== wheelSign) {
+      wheelArmed = true;
+      wheelAccum = 0;
+      wheelSign = sign;
+    }
+    wheelLast = now;
+
+    // o restante deste gesto (a inércia, principalmente) não conta
+    if (!wheelArmed) return;
+
+    wheelAccum += delta;
+    if (Math.abs(wheelAccum) < WHEEL_STEP) return;
+
+    wheelArmed = false;
+    wheelAccum = 0;
+    navigate(sign);
   }, { passive: false });
 
   document.addEventListener("keydown", (event) => {
