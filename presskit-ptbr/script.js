@@ -8,6 +8,7 @@ document.documentElement.classList.add("js");
 (function deck() {
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dots = Array.from(document.querySelectorAll(".pager__dot"));
+  const langLinks = Array.from(document.querySelectorAll("[data-lang-link]"));
   if (!slides.length) return;
 
   let current = null;
@@ -37,12 +38,23 @@ document.documentElement.classList.add("js");
 
     const i = slides.indexOf(slide);
     dots.forEach((d, n) => d.classList.toggle("is-current", n === i));
+
+    // mantém o idioma no mesmo slide ao trocar de página
+    langLinks.forEach((link) => {
+      link.href = link.dataset.langLink + "#" + slide.id;
+    });
   }
 
   // o primeiro slide já entra em cena, antes de qualquer scroll
   const fromHash = slides.find((s) => "#" + s.id === location.hash);
   targetIndex = Math.max(0, slides.indexOf(fromHash || slides[0]));
   setActive(slides[targetIndex]);
+
+  // link direto para um slide: o navegador pode tentar rolar antes de o
+  // deck assumir a altura da tela, então confirma o destino depois
+  if (fromHash) {
+    slides[targetIndex].scrollIntoView({ block: "start", behavior: "instant" });
+  }
 
   const desktopQuery = matchMedia("(min-width: 761px)");
   desktopQuery.addEventListener("change", () => {

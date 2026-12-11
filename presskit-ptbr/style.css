@@ -941,6 +941,7 @@ p { margin: 0; }
 
 @media print {
   .pager,
+  .lang,
   .colophon { display: none; }
 
   html { scroll-snap-type: none; }
@@ -978,3 +979,63 @@ p { margin: 0; }
 .slide--intro .intro-media {
     width: 100%;
   }
+
+/* ── troca de idioma ───────────────────────────────────────── */
+.lang {
+  position: fixed;
+  top: max(clamp(14px, 2.2vh, 24px), env(safe-area-inset-top));
+  left: clamp(12px, 2vw, 24px);
+  z-index: 90;
+  display: flex;
+  align-items: stretch;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid rgba(20, 20, 20, 0.28);
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lang__item {
+  display: flex;
+  align-items: center;
+  padding: 0.55em 0.7em 0.5em;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease),
+              background 0.25s var(--ease);
+}
+
+a.lang__item:hover,
+a.lang__item:focus-visible {
+  border-bottom-color: rgba(20, 20, 20, 0.3);
+  color: var(--ink);
+}
+
+.lang__item.is-current {
+  border-bottom-color: var(--ink);
+  background: rgba(20, 20, 20, 0.045);
+  color: var(--ink);
+}
+
+/* ── seletor inline da abertura (mobile) ───────────────────── */
+.lang--inline { display: none; }
+
+@media (max-width: 760px) {
+  .lang--fixed { display: none; }
+
+  .lang--inline {
+    display: flex;
+    position: static;
+    width: max-content;
+    margin: clamp(16px, 2.8svh, 24px) 11px 0 auto;
+    opacity: 0.82;
+  }
+
+  .slide--intro .slide__copy {
+    margin-top: clamp(14px, 2.2svh, 20px);
+  }
+}

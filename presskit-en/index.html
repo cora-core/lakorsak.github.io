@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>press kit — numa gama</title>
+
+  <meta name="description" content="Press kit for Numa Gama / Cora Am: biography, technical rider, press material, live sets and contact.">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta name="author" content="numa gama">
+  <link rel="canonical" href="https://numagama.com/presskit-en/">
+  <link rel="alternate" hreflang="en" href="https://numagama.com/presskit-en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://numagama.com/presskit-ptbr/">
+  <link rel="alternate" hreflang="x-default" href="https://numagama.com/presskit-en/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="numa gama">
+  <meta property="og:url" content="https://numagama.com/presskit-en/">
+  <meta property="og:title" content="press kit — numa gama">
+  <meta property="og:description" content="Biography, technical rider, press material, live sets and contact.">
+  <meta property="og:image" content="https://numagama.com/presskit-en/img/hero.jpg">
+  <meta property="og:image:width" content="1962">
+  <meta property="og:image:height" content="1402">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/fk-raster-var.ttf" as="font" type="font/ttf" crossorigin media="(min-width: 761px)">
+  <link rel="preload" href="fonts/vinila-var.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip" href="#s1">skip to content</a>
+
+  <!-- ── language ────────────────────────────────────────────── -->
+  <nav class="lang lang--fixed" aria-label="language">
+    <span class="lang__item is-current" lang="en" aria-current="page">en</span>
+    <a class="lang__item" href="../presskit-ptbr/" data-lang-link="../presskit-ptbr/" hreflang="pt-BR" lang="pt-BR">pt</a>
+  </nav>
+
+  <!-- ── brand filters (desktop wordmark) ────────────────────── -->
+  <svg class="filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- bottom layer: white fill + 7px white outline (outside),
+           and that outer outline carries the grain -->
+      <filter id="wm-halo" x="-4%" y="-110%" width="108%" height="320%"
+              color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1"
+                      seed="19" stitchTiles="stitch" result="noise" />
+        <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+        <feComponentTransfer in="mono" result="grain">
+          <feFuncR type="linear" slope="0.18" intercept="0.82" />
+          <feFuncG type="linear" slope="0.18" intercept="0.82" />
+          <feFuncB type="linear" slope="0.18" intercept="0.82" />
+        </feComponentTransfer>
+
+        <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="dilated" />
+        <feComposite in="dilated" in2="SourceAlpha" operator="out" result="ring" />
+        <feFlood flood-color="#ffffff" result="white" />
+        <feComposite in="white" in2="ring" operator="in" result="ringWhite" />
+        <feBlend in="grain" in2="ringWhite" mode="multiply" result="blend" />
+        <feComposite in="blend" in2="ring" operator="in" result="ringGrain" />
+
+        <feMerge>
+          <feMergeNode in="ringGrain" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- top layer: white fill + 1px #494367 outline (outside) -->
+      <filter id="wm-edge" x="-4%" y="-110%" width="108%" height="320%"
+              color-interpolation-filters="sRGB">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d" />
+        <feFlood flood-color="#494367" result="c" />
+        <feComposite in="c" in2="d" operator="in" result="ring" />
+        <feMerge>
+          <feMergeNode in="ring" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ── slide index (desktop) ───────────────────────────────── -->
+  <nav class="pager" aria-label="sections">
+    <a class="pager__dot is-current" href="#s1" aria-label="intro"></a>
+    <a class="pager__dot" href="#s2" aria-label="the sound"></a>
+    <a class="pager__dot" href="#s3" aria-label="live"></a>
+    <a class="pager__dot" href="#s4" aria-label="rider and press material"></a>
+  </nav>
+
+  <main class="deck">
+
+    <!-- ── 1 · intro ─────────────────────────────────────────── -->
+    <section class="slide slide--intro" id="s1" aria-label="intro">
+      <div class="slide__inner">
+
+        <header class="masthead">
+          <h1 class="wordmark" aria-label="numa gama">
+            <span class="wordmark__layer wordmark__halo" aria-hidden="true">
+              <span>numa</span><span>gama</span>
+            </span>
+            <span class="wordmark__layer wordmark__edge" aria-hidden="true">
+              <span>numa</span><span>gama</span>
+            </span>
+            <img class="wordmark__png" src="img/title-vertical.png" width="88" height="465"
+                 alt="" aria-hidden="true">
+          </h1>
+        </header>
+
+        <div class="intro-media">
+          <figure class="hero">
+            <img src="img/hero.jpg" width="1962" height="1402"
+                 alt="Cora Am, of the numa gama project, looking over the rim of a chimarrão gourd."
+                 fetchpriority="high" decoding="async">
+          </figure>
+
+          <p class="intro-contact">
+            
+            <a href="mailto:cora-am@proton.me">cora-am@proton.me</a>
+            <a href="tel:+5521996682252">+55 21 99668 2252</a>
+          </p>
+        </div>
+
+        <nav class="lang lang--inline" aria-label="language">
+          <span class="lang__item is-current" lang="en" aria-current="page">en</span>
+          <a class="lang__item" href="../presskit-ptbr/" data-lang-link="../presskit-ptbr/" hreflang="pt-BR" lang="pt-BR">pt</a>
+        </nav>
+
+        <div class="slide__copy">
+          <img class="intro-mark" src="img/title-stacked.png" width="288" height="721"
+               alt="" aria-hidden="true">
+
+          <p class="lead">
+            Numa Gama is the alias under which Brazilian sonic polymath and counter-cultural agitator
+            Cora Am puts out her music. 11 years deep now, she's played live and DJ sets across four
+            continents, seeding a shapeshifting streak of physical and digital releases on labels
+            scattered from South America to Europe to East Asia.
+          </p>
+
+          <div class="embed embed--soundcloud">
+            <iframe title="numa gama (live) @ parquette — SoundCloud"
+                    width="100%" height="166" scrolling="no" frameborder="no"
+                    allow="autoplay; encrypted-media"
+                    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%3Atracks%3A2440621506%3Fsecret_token%3Ds-I4ocMhMr1Dy&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+            <p class="embed__credit embed__credit--soundcloud">
+              <a href="https://soundcloud.com/numa-gama/numa-gama-live-parquette/s-I4ocMhMr1Dy" target="_blank" rel="noopener noreferrer">soundcloud</a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 2 · the sound ─────────────────────────────────────── -->
+    <section class="slide slide--sound" id="s2" aria-label="the sound">
+      <div class="slide__inner slide__inner--copy">
+        <p class="lead">
+          The word on her sound: meticulous engineering; genres torn apart and rearranged;
+          her own voice, heavily manipulated, threaded through stimulating electronic pulses in
+          patient, sparing doses. Her main influences: Breakbeat, Detroit, IDM, Japanese ambient,
+          Dub, and of course, the percussiveness of Brazilian musicality. Back in 2016, Bandcamp
+          pegged her tracks as "lithe club tracks that drip with an alluring mischievousness",
+          then, by 2024, as cuts that "cultivate a wet, inviting world."
+        </p>
+
+        <figure class="press-collage">
+          <img src="img/press.png" width="838" height="576" loading="lazy" decoding="async"
+               alt="Press clippings about numa gama: Bandcamp Daily, Sounds and Colours, Stereogum, RA and the Bandcamp label report.">
+        </figure>
+
+        <figure class="map-detail" aria-hidden="true">
+          <img src="img/map.png" width="838" height="486" alt="" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 3 · live ──────────────────────────────────────────── -->
+    <section class="slide slide--live" id="s3" aria-label="live">
+      <div class="slide__inner slide__inner--copy">
+
+        <div class="embed embed--instagram" role="group" aria-label="post by @numagama on Instagram">
+          <blockquote class="instagram-media"
+            data-instgrm-permalink="https://www.instagram.com/p/DfSI-ZKFhu-/?utm_source=ig_embed&amp;utm_campaign=loading"
+            data-instgrm-version="14">
+            <a href="https://www.instagram.com/p/DfSI-ZKFhu-/?utm_source=ig_embed&amp;utm_campaign=loading" target="_blank" rel="noopener noreferrer">
+              view this post on Instagram
+            </a>
+          </blockquote>
+          <p class="embed__credit embed__credit--fallback">
+            <a href="https://www.instagram.com/p/DfSI-ZKFhu-/" target="_blank" rel="noopener noreferrer">@numagama on Instagram</a>
+          </p>
+        </div>
+
+        <p class="lead">
+          Chances are, though, none of that quite prepares you for catching her live.
+          Numa Gama's sets are experiences rooted in the collective, transient ethics of
+          electronic music – they outrun whatever you walked in expecting.
+        </p>
+
+        <div class="embed embed--youtube">
+          <div class="video-frame">
+            <iframe title="numa gama (Live @ Mitsuki Tokyo 2024) [full set]"
+                    src="https://www.youtube.com/embed/lfGvlwxIiIQ?si=jHeFaJOl8sO_iRG5"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen></iframe>
+          </div>
+          <p class="embed__credit embed__credit--youtube">
+            <a href="https://www.youtube.com/watch?v=lfGvlwxIiIQ" target="_blank" rel="noopener noreferrer">numa gama (Live @ Mitsuki Tokyo 2024) [full set]</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4 · rider + photo + press material + contact ──────── -->
+    <section class="slide slide--rider" id="s4" aria-label="technical rider and press material">
+      <div class="slide__inner slide__inner--copy">
+
+        <div class="rider-side">
+          <div class="lead">
+            <h2 class="rider__title" id="rider-title">technical rider</h2>
+            <ul class="rider__list" aria-labelledby="rider-title">
+              <li>mixer Pioneer V10 or DJM900NXS or audio interface with 4 output channels</li>
+              <li>microphone + XLR cable</li>
+              <li>computer stand for the drum machine</li>
+            </ul>
+          </div>
+
+          <div class="press">
+            <a class="press__button" href="https://drive.google.com/drive/folders/1zM-ss69QHYmwI6vSjW0eMjek7c5Tk4vr?usp=sharing" target="_blank" rel="noopener noreferrer">
+              press material
+            </a>
+          </div>
+
+          <p class="contact">
+            <a href="mailto:cora-am@proton.me">cora-am@proton.me</a>
+            <a href="tel:+5521996682252">+55 21 99668 2252</a>
+          </p>
+        </div>
+
+        <figure class="live">
+          <img src="img/live.jpg" width="1600" height="2134"
+               loading="lazy" decoding="async"
+               alt="Cora Am leaning against a street sound system, wearing a purple cap and denim shorts.">
+        </figure>
+
+       
+
+      </div>
+    </section>
+
+  </main>
+
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
